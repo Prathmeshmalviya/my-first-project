@@ -1,0 +1,11 @@
+*
+!.gitignore
+!uploads/
+uploads/*
+!uploads/.gitignore
+!uploads/media/
+uploads/media/*
+!uploads/media/.gitignore
+!uploads/branding/
+uploads/branding/*
+!uploads/branding/.gitignore
