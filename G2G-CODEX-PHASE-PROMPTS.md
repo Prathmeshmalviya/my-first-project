@@ -462,19 +462,24 @@ Maintain semantic heading hierarchy.
 
 ### 4. Rich Text Editor
 
-Integrate TinyMCE or CKEditor.
+Use the approved Tiptap editor with Vanilla JavaScript, Laravel Blade and the existing Vite build. Self-host editor assets; do not use an external CDN, Tiptap Cloud, or paid Tiptap Pro services or extensions. Load editor code only on relevant authenticated admin editing pages.
 
-Before adding dependencies, inspect the existing project.
+Use the approved open-source MIT-licensed `@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-table`, and `@tiptap/extension-image` packages at version `3.35.1`. Self-host them through the existing Vite build. Do not use Tiptap Pro or Cloud services. Verify official licenses, versions, compatibility, and peer dependencies before proposing any additional package or extension; any additional dependency requires separate explicit approval. Do not add unnecessary dependencies.
 
-Implement:
+Provide a custom toolbar supporting:
 
-- Rich-text editing.
-- Safe HTML sanitization.
-- Allowed tags and attributes.
-- Server-side sanitization.
-- Safe output rendering.
+- Paragraphs.
+- H2-H6 body headings where appropriate.
+- Bold, italic, and underline.
+- Ordered and unordered lists.
+- Blockquotes and horizontal rules.
+- Internal and external links.
+- Tables.
+- Undo and redo.
+- Clean paste from Word or Google Docs.
+- URL-based image nodes with alt text. Do not add image uploads, a file picker, or Media Library functionality in Phase 3; Media Library integration belongs to Phase 4.
 
-Never trust editor-generated HTML.
+Use Symfony Html Sanitizer `7.4.25`, with Composer-resolved `masterminds/html5` `2.12.0`. Sanitize rich-text HTML server-side before storage and before public rendering, using an explicit allowlist of permitted HTML elements and attributes. Permit `http`, `https`, and `mailto` links plus relative links; permit `http` and `https` media URLs plus relative media URLs. Reject other and dangerous URL schemes. Strip scripts, iframes, inline event handlers, and other unsafe markup. Validate URLs, render stored content safely, and never trust editor-generated HTML.
 
 ### 5. Admin Content Management
 

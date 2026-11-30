@@ -3,6 +3,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+if (document.querySelector('[data-rich-text-editor]')) {
+    import('./rich-text-editor.js');
+}
+
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const header = document.querySelector('[data-site-header]');
 const mobileNav = document.querySelector('.mobile-nav');

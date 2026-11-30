@@ -1,5 +1,57 @@
 ﻿# AGENTS.md â€” G2G Tech Hub
 
+I want to improve the G2G Tech Hub phase execution workflow.
+
+Read these files:
+- AGENTS.md
+- PRD-G2G-Tech-Hub.md
+- G2G-CODEX-PHASE-PROMPTS.md
+
+Add a permanent section to AGENTS.md named:
+
+## Phase Prompt Execution Protocol
+
+Implement these rules:
+
+1. G2G-CODEX-PHASE-PROMPTS.md is the master source for all eight phase implementation prompts.
+
+2. Whenever I explicitly approve a phase, for example:
+   "Phase 2 approved. Start Phase 2."
+
+   You must:
+   - Read G2G-CODEX-PHASE-PROMPTS.md.
+   - Locate the exact prompt for the approved phase.
+   - Read the complete instructions for that phase.
+   - Read AGENTS.md and PRD-G2G-Tech-Hub.md.
+   - Inspect the existing implementation.
+   - Execute only the approved phase.
+
+3. Never ask me to copy and paste the detailed phase prompt again.
+
+4. Never assume approval just because the previous phase is complete.
+
+5. Never automatically start the next phase.
+
+6. After completing a phase:
+   - Run appropriate checks and tests.
+   - Provide a detailed completion report.
+   - List pending issues.
+   - Confirm that no next-phase work has started.
+   - Stop and wait for my explicit approval.
+
+7. If the phase prompt requires a package installation, dependency version change, destructive operation, external credential or other action requiring my approval, stop and ask before proceeding.
+
+8. If a requirement conflicts with AGENTS.md or the PRD, report the conflict before implementation.
+
+IMPORTANT:
+- Do not modify application code.
+- Do not start Phase 2.
+- Only update AGENTS.md with this workflow section.
+- Preserve all existing instructions.
+
+Report the exact changes and stop.
+
+
 ## 1. Project Identity and Objective
 
 **Project Name:** G2G Tech Hub  
@@ -16,7 +68,7 @@
 - Vite
 - GSAP and ScrollTrigger for animations
 - Laravel authentication and role-based authorization
-- TinyMCE or CKEditor for rich-text content editing
+- Tiptap using open-source MIT-licensed packages for rich-text content editing
 - Native XLSX export functionality as specified in the PRD
 
 **Local Project Path:**
@@ -457,11 +509,13 @@ Requirements:
 - Warn administrators when multiple H1 headings are configured.
 - Never allow arbitrary HTML tags to be injected through heading configuration.
 
-Use TinyMCE or CKEditor as approved for the project.
+Use Tiptap with Vanilla JavaScript, Laravel Blade, and the existing Vite build. Self-host all editor assets; do not use an external CDN, Tiptap Cloud, or paid Tiptap Pro services or extensions. Load editor code only on relevant authenticated admin editing pages.
 
-Sanitize rich-text HTML on the server before rendering.
+The approved Tiptap packages are the open-source MIT-licensed `@tiptap/core`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-table`, and `@tiptap/extension-image`, all at version `3.35.1`. Self-host them through the existing Vite build. Do not use Tiptap Pro or Cloud services. Verify official license, version, compatibility, and peer dependencies for any further selected package or extension. Any additional package or dependency requires separate explicit approval.
 
-Do not trust editor-generated HTML without validation.
+Provide a custom toolbar for paragraphs, H2-H6 body headings where appropriate, bold, italic, underline, ordered and unordered lists, blockquotes, horizontal rules, links, tables, undo, and redo. Preserve the requirement for clean paste from Word or Google Docs. Phase 3 image nodes may use URLs and must include alt text. Do not implement image uploads, a file picker, or Media Library functionality in Phase 3; Media Library integration belongs to Phase 4.
+
+Use Symfony Html Sanitizer `7.4.25`, with Composer-resolved `masterminds/html5` `2.12.0`. Define an explicit allowlist of permitted HTML elements and attributes. Permit `http`, `https`, and `mailto` links plus relative links; permit `http` and `https` media URLs plus relative media URLs. Reject other and dangerous URL schemes. Sanitize rich-text HTML before storage and before public rendering, and never trust editor-generated HTML without validation.
 
 ---
 

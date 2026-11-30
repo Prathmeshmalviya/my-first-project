@@ -40,6 +40,17 @@
         </a>
         <nav class="admin-nav">
             <a href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>Overview</a>
+            @if (auth()->user()->hasAnyRole(\App\Models\Role::SUPER_ADMIN, \App\Models\Role::EDITOR))
+                <a href="{{ route('admin.homepage-sections.index') }}" @if (request()->routeIs('admin.homepage-sections.*')) aria-current="page" @endif>Homepage sections</a>
+                <a href="{{ route('admin.content-items.index', 'about') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'about') aria-current="page" @endif>About content</a>
+                <a href="{{ route('admin.content-items.index', 'about-pillars') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'about-pillars') aria-current="page" @endif>About differentiators</a>
+                <a href="{{ route('admin.content-items.index', 'capabilities') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'capabilities') aria-current="page" @endif>Capabilities</a>
+                <a href="{{ route('admin.content-items.index', 'services') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'services') aria-current="page" @endif>Services</a>
+                <a href="{{ route('admin.content-items.index', 'why-us') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'why-us') aria-current="page" @endif>Why Us</a>
+                <a href="{{ route('admin.content-items.index', 'process') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'process') aria-current="page" @endif>Process steps</a>
+                <a href="{{ route('admin.content-items.index', 'faqs') }}" @if (request()->routeIs('admin.content-items.*') && request()->route('type') === 'faqs') aria-current="page" @endif>FAQs</a>
+                <a href="{{ route('admin.menus.index') }}" @if (request()->routeIs('admin.menus.*')) aria-current="page" @endif>Menus</a>
+            @endif
             @if (auth()->user()->hasRole(\App\Models\Role::SUPER_ADMIN))
                 <a href="{{ route('admin.activity-logs.index') }}" @if (request()->routeIs('admin.activity-logs.*')) aria-current="page" @endif>Activity logs</a>
             @endif

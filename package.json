@@ -8,6 +8,11 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
+        "@tiptap/core": "3.35.1",
+        "@tiptap/extension-image": "3.35.1",
+        "@tiptap/extension-table": "3.35.1",
+        "@tiptap/pm": "3.35.1",
+        "@tiptap/starter-kit": "3.35.1",
         "concurrently": "^10.0.3",
         "gsap": "^3.15.1",
         "laravel-vite-plugin": "^3.1",

@@ -8,6 +8,11 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+.site-main-flow {
+    display: flex;
+    flex-direction: column;
+}
+
 .admin-body,
 .admin-login-body {
     min-height: 100vh;
@@ -15,6 +20,67 @@
     color: var(--g2g-body-text, #1E293B);
     background: var(--g2g-body-bg, #FFFFFF);
     font-family: Arial, sans-serif;
+}
+
+.tiptap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: #f4f7fb;
+}
+
+.tiptap-toolbar button {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.35rem;
+    color: #041e42;
+    background: #fff;
+    cursor: pointer;
+}
+
+.tiptap-toolbar button[aria-pressed="true"] {
+    color: #fff;
+    background: #0a4d9b;
+}
+
+.tiptap-surface {
+    min-height: 16rem;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-top: 0;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: #fff;
+}
+
+.tiptap-content {
+    min-height: 14rem;
+    outline: none;
+}
+
+.tiptap-content:focus-visible {
+    outline: 2px solid #1e88e5;
+    outline-offset: 3px;
+}
+
+.tiptap-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tiptap-content th,
+.tiptap-content td {
+    min-width: 4rem;
+    padding: 0.5rem;
+    border: 1px solid #94a3b8;
+}
+
+.tiptap-content img {
+    max-width: 100%;
+    height: auto;
 }
 
 .admin-shell {
@@ -672,7 +738,7 @@ html {
     color: #F8B93F;
 }
 
-.hero-copy h1 {
+.hero-copy :is(h1, h2, h3, h4, h5, h6) {
     max-width: 700px;
     margin: 0;
     font-size: clamp(2.8rem, 5.6vw, 5.15rem);
@@ -958,11 +1024,11 @@ html {
     max-width: 880px;
 }
 
-.section-heading h2,
-.why-intro h2,
-.faq-intro h2,
-.contact-copy h2,
-.blog-heading h2 {
+.section-heading :is(h1, h2, h3, h4, h5, h6),
+.why-intro :is(h1, h2, h3, h4, h5, h6),
+.faq-intro :is(h1, h2, h3, h4, h5, h6),
+.contact-copy :is(h1, h2, h3, h4, h5, h6),
+.blog-heading :is(h1, h2, h3, h4, h5, h6) {
     margin: 0;
     color: var(--g2g-heading);
     font-size: clamp(2.15rem, 4.4vw, 3.8rem);
@@ -976,6 +1042,24 @@ html {
     margin: 20px 0 0;
     color: var(--g2g-muted);
     font-size: 1.08rem;
+}
+
+.section-lead > p:first-child,
+.hero-description > p:first-child,
+.why-intro > div > p:first-child,
+.faq-intro > div > p:first-child,
+.contact-copy > div > p:first-child,
+.footer-brand > div > p:first-child {
+    margin-top: 0;
+}
+
+.section-lead > p:last-child,
+.hero-description > p:last-child,
+.why-intro > div > p:last-child,
+.faq-intro > div > p:last-child,
+.contact-copy > div > p:last-child,
+.footer-brand > div > p:last-child {
+    margin-bottom: 0;
 }
 
 .story-grid {
@@ -1010,13 +1094,13 @@ html {
     letter-spacing: 0.12em;
 }
 
-.story-card h3 {
+.story-card :is(h1, h2, h3, h4, h5, h6) {
     margin: 0 0 12px;
     font-size: clamp(1.5rem, 2.3vw, 2rem);
     letter-spacing: -0.035em;
 }
 
-.story-card p {
+.story-card > div {
     max-width: 540px;
     margin: 0;
     color: inherit;
@@ -1046,14 +1130,14 @@ html {
     font-size: 1.2rem;
 }
 
-.pillar-card h3 {
+.pillar-card :is(h1, h2, h3, h4, h5, h6) {
     margin: 22px 0 8px;
     color: var(--g2g-heading);
     font-size: 0.83rem;
     letter-spacing: 0.09em;
 }
 
-.pillar-card p {
+.pillar-card > div {
     margin: 0;
     color: var(--g2g-muted);
 }
@@ -1114,14 +1198,14 @@ html {
     background: #FFF2D8;
 }
 
-.service-card h3 {
+.service-card :is(h1, h2, h3, h4, h5, h6) {
     margin: 25px 0 9px;
     color: var(--g2g-heading);
     font-size: clamp(1.45rem, 2.3vw, 1.9rem);
     letter-spacing: -0.04em;
 }
 
-.service-card p {
+.service-card > div {
     max-width: 520px;
     margin: 0;
     color: var(--g2g-muted);
@@ -1204,11 +1288,11 @@ html {
     align-self: start;
 }
 
-.why-intro h2 {
+.why-intro :is(h1, h2, h3, h4, h5, h6) {
     color: #FFFFFF;
 }
 
-.why-intro > p:not(.eyebrow) {
+.why-intro > div {
     margin: 22px 0 0;
     color: rgb(255 255 255 / 72%);
 }
@@ -1235,14 +1319,14 @@ html {
     letter-spacing: 0.1em;
 }
 
-.why-card h3 {
+.why-card :is(h1, h2, h3, h4, h5, h6) {
     margin: 12px 0 7px;
     color: #FFFFFF;
     font-size: 1.1rem;
     letter-spacing: -0.02em;
 }
 
-.why-card p {
+.why-card > div {
     margin: 0;
     color: rgb(255 255 255 / 66%);
     font-size: 0.93rem;
@@ -1306,13 +1390,13 @@ html {
     background: var(--g2g-accent);
 }
 
-.process-step h3 {
+.process-step :is(h1, h2, h3, h4, h5, h6) {
     margin: 2px 0 6px;
     color: var(--g2g-heading);
     font-size: 1.27rem;
 }
 
-.process-step p {
+.process-step > div > div {
     max-width: 760px;
     margin: 0;
     color: var(--g2g-muted);
@@ -1338,7 +1422,7 @@ html {
     align-self: start;
 }
 
-.faq-intro > p:not(.eyebrow) {
+.faq-intro > div {
     margin: 16px 0 24px;
     color: var(--g2g-muted);
 }
@@ -1388,7 +1472,7 @@ html {
     background: #FFFFFF;
 }
 
-.faq-list details p {
+.faq-list details > div {
     max-width: 700px;
     margin: -3px 44px 22px 0;
     color: var(--g2g-muted);
@@ -1405,7 +1489,7 @@ html {
     margin-bottom: 30px;
 }
 
-.blog-heading h2 {
+.blog-heading :is(h1, h2, h3, h4, h5, h6) {
     font-size: clamp(2rem, 3.7vw, 3rem);
 }
 
@@ -1430,7 +1514,7 @@ html {
     line-height: 1;
 }
 
-.blog-placeholder p {
+.blog-placeholder > div {
     margin: 0;
     color: var(--g2g-muted);
     font-size: 1.05rem;
@@ -1450,11 +1534,11 @@ html {
     gap: clamp(42px, 8vw, 110px);
 }
 
-.contact-copy h2 {
+.contact-copy :is(h1, h2, h3, h4, h5, h6) {
     color: #FFFFFF;
 }
 
-.contact-copy > p:not(.eyebrow) {
+.contact-copy > div {
     max-width: 490px;
     margin: 20px 0 0;
     color: rgb(255 255 255 / 73%);
@@ -1613,7 +1697,7 @@ html {
     outline-offset: 4px;
 }
 
-.footer-brand p {
+.footer-brand > div {
     max-width: 390px;
     margin: 20px 0 0;
     color: rgb(255 255 255 / 68%);
@@ -1789,7 +1873,7 @@ html {
         padding-block: 60px 82px;
     }
 
-    .hero-copy h1 {
+    .hero-copy :is(h1, h2, h3, h4, h5, h6) {
         font-size: clamp(2.25rem, 10.4vw, 3.25rem);
     }
 
@@ -1863,10 +1947,10 @@ html {
         margin-bottom: 34px;
     }
 
-    .section-heading h2,
-    .why-intro h2,
-    .faq-intro h2,
-    .contact-copy h2 {
+    .section-heading :is(h1, h2, h3, h4, h5, h6),
+    .why-intro :is(h1, h2, h3, h4, h5, h6),
+    .faq-intro :is(h1, h2, h3, h4, h5, h6),
+    .contact-copy :is(h1, h2, h3, h4, h5, h6) {
         font-size: clamp(2.1rem, 10vw, 3rem);
     }
 
